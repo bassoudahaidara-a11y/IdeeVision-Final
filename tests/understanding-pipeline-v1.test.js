@@ -225,9 +225,9 @@ test("167 pipeline refuse les degrés supérieurs au domaine du résultant",()=>
 test("168 phrase ordinaire sans résultant",()=>assert.equal(P.analyze("La balle tombe.").representation.polynomialResultant.status,"two_equations_required"));
 test("169 le pipeline ne prétend pas avoir résolu le système par résultant",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2-y^2=9").representation.polynomialResultant.policy.solutionsComputed,false));
 
-test("170 pipeline intègre la résolution par résultant",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").representation.polynomialSystemSolver.status,"solved"));
-test("171 étape pipeline expose le nombre de solutions",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").stages.polynomialSystemSolver.solutionCount,4));
-test("172 contexte JSON contient les solutions vérifiées",()=>assert.equal(JSON.parse(P.analyze("x^2+y^2=25\\nx^2-y^2=9").promptContext).polynomialSystemSolver.solutions.length,4));
-test("173 pipeline distingue un système sans racine réelle",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2+x*y+y^2=10").representation.polynomialSystemSolver.status,"no_real_solution"));
-test("174 pipeline conserve le résultat du résultant initial",()=>assert.ok(P.analyze("x^2+y^2=25\\nx^2-y^2=9").representation.polynomialResultant.resultant));
-test("175 pipeline ne lance aucune physique pour résoudre les équations",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").policy.physicsApplied,false));
+test("170 pipeline intègre la résolution par résultant",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2-y^2=9").representation.polynomialSystemSolver.status,"solved"));
+test("171 étape pipeline expose le nombre de solutions",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2-y^2=9").stages.polynomialSystemSolver.solutionCount,4));
+test("172 contexte JSON contient les solutions vérifiées",()=>assert.equal(JSON.parse(P.analyze("x^2+y^2=25\nx^2-y^2=9").promptContext).polynomialSystemSolver.solutions.length,4));
+test("173 pipeline distingue un système sans racine réelle",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2+x*y+y^2=10").representation.polynomialSystemSolver.status,"no_real_solution"));
+test("174 pipeline conserve le résultat du résultant initial",()=>assert.ok(P.analyze("x^2+y^2=25\nx^2-y^2=9").representation.polynomialResultant.resultant));
+test("175 pipeline ne lance aucune physique pour résoudre les équations",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2-y^2=9").policy.physicsApplied,false));
