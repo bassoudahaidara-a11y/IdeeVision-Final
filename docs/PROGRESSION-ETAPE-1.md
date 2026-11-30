@@ -340,3 +340,12 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ciblés ajoutés : 35 ; tests d'intégration pipeline ajoutés : 6.
 - Limite explicitement conservée : le résultant est calculé, mais ses racines ne sont pas isolées et les solutions du système ne sont pas encore reconstruites ni vérifiées.
 - Validation CI réussie : [workflow 46013399363](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/46013399363) — 1 926 tests réussis, 0 échec ; syntaxe JavaScript vérifiée. Aucun APK compilé.
+
+
+## Groupe 1.31 — résolution par racines du résultant et substitution arrière
+- Nouveau module `app/src/main/assets/understanding/polynomial-system-solver-v1.js`.
+- Isolation numérique des racines réelles du résultant jusqu'au degré quatre, avec bornes de Cauchy, points critiques et dichotomie.
+- Substitution arrière dans les deux équations sources, résolution linéaire/quadratique et vérification numérique de chaque couple dans les deux équations.
+- Déduplication des couples, détection des systèmes sans racine réelle et signalement des cas dégénérés.
+- Tests ciblés ajoutés : 50 ; tests d'intégration pipeline ajoutés : 6.
+- Validation CI : en attente. Aucun APK compilé.
