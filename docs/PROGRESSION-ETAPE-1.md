@@ -348,4 +348,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Substitution arrière dans les deux équations sources, résolution linéaire/quadratique et vérification numérique de chaque couple dans les deux équations.
 - Déduplication des couples, détection des systèmes sans racine réelle et signalement des cas dégénérés.
 - Tests ciblés ajoutés : 50 ; tests d'intégration pipeline ajoutés : 6.
-- Validation CI : en attente. Aucun APK compilé.
+- Validation CI réussie : [workflow 46459579455](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/46459579455) — 1 982 tests réussis, 0 échec. Aucun APK compilé.

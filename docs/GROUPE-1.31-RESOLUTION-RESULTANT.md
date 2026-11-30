@@ -29,4 +29,4 @@ Deux équations, deux inconnues, coefficients numériques réels et degré total
 - Tests ciblés : 50.
 - Tests d'intégration pipeline : 6.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 46459579455](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/46459579455) — 1 982 tests réussis, 0 échec.
