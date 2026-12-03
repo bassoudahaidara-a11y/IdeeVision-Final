@@ -30,6 +30,7 @@ const ParametricEquationSystemSolver=require("../app/src/main/assets/understandi
 const NonlinearSystemSolver=require("../app/src/main/assets/understanding/nonlinear-system-solver-v1.js");
 const PolynomialResultant=require("../app/src/main/assets/understanding/polynomial-resultant-engine-v1.js");
 const PolynomialFactorization=require("../app/src/main/assets/understanding/polynomial-factorization-engine-v1.js");
+const MultivariatePolynomialFactorization=require("../app/src/main/assets/understanding/multivariate-polynomial-factorization-engine-v1.js");
 const PolynomialSystemSolver=require("../app/src/main/assets/understanding/polynomial-system-solver-v1.js");
 const P=require("../app/src/main/assets/understanding/understanding-pipeline-v1.js");
 test("1 pipeline disponible sans réseau",()=>assert.equal(P.diagnostics().offline,true));
@@ -281,3 +282,14 @@ test("204 pipeline transmet la vérification de reconstruction",()=>assert.equal
 test("205 contexte JSON conserve les racines",()=>assert.equal(JSON.parse(P.analyze("x^3-6*x^2+11*x-6=0").promptContext).polynomialFactorization.factors.length,3));
 test("206 pipeline distingue les systèmes multivariés hors périmètre",()=>assert.equal(P.analyze("x^2+y^2=1").representation.polynomialFactorization.status,"unsupported_input"));
 test("207 pipeline expose le reste quadratique non réel",()=>assert.equal(P.analyze("x^2+1=0").representation.polynomialFactorization.status,"no_bounded_real_factor_found"));
+
+
+// Groupe 1.37 — intégration du moteur de factorisation multivariée
+test("208 pipeline expose la factorisation bivariée",()=>assert.equal(P.analyze("x^2-y^2=0").representation.multivariatePolynomialFactorization.status,"fully_factored_over_reals"));
+test("209 pipeline expose le nombre de facteurs",()=>assert.equal(P.analyze("x^2-y^2=0").stages.multivariatePolynomialFactorization.factorCount,2));
+test("210 pipeline transmet la vérification de reconstruction",()=>assert.equal(P.analyze("x^2-y^2=0").stages.multivariatePolynomialFactorization.reconstructionVerified,true));
+test("211 pipeline conserve les facteurs dans le contexte JSON",()=>assert.equal(JSON.parse(P.analyze("x^2-y^2=0").promptContext).multivariatePolynomialFactorization.factors.length,2));
+test("212 pipeline distingue les entrées univariées",()=>assert.equal(P.analyze("x^2-1=0").representation.multivariatePolynomialFactorization.status,"unsupported_input"));
+test("213 pipeline expose le reste non factorisé",()=>assert.equal(P.analyze("x^2+y^2+1=0").representation.multivariatePolynomialFactorization.status,"no_bounded_affine_factor_found"));
+test("214 pipeline expose le facteur monomial",()=>assert.equal(P.analyze("x*y+x=0").representation.multivariatePolynomialFactorization.factors[0].kind,"common_monomial"));
+test("215 pipeline ne prétend pas résoudre les équations",()=>assert.equal(P.analyze("x^2-y^2=0").representation.multivariatePolynomialFactorization.policy.solutionSetClaimed,false));
