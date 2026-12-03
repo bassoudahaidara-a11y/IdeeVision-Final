@@ -258,3 +258,14 @@ test("190 étape pipeline expose l'équation affine",()=>assert.equal(P.analyze(
 test("191 contexte JSON conserve les coefficients affines",()=>assert.equal(JSON.parse(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").promptContext).polynomialResultant.commonFactor.coefficients.x,1));
 test("192 pipeline garde les intersections non analysées",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialResultant.commonFactor.additionalIntersections,"not_analyzed"));
 test("193 pipeline ne calcule pas de solutions ponctuelles",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialSystemSolver.solutions.length,0));
+
+
+// Groupe 1.35 — intégration des factorisations quadratiques
+test("194 pipeline expose deux factorisations indépendantes",()=>assert.equal(P.analyze(pair1).representation.polynomialResultant.factorizations.length,2));
+test("195 pipeline expose le nombre de quadratiques factorisés",()=>assert.equal(P.analyze(pair1).stages.polynomialResultant.factorizationCount,2));
+test("196 pipeline transmet les deux facteurs du premier polynôme",()=>assert.equal(P.analyze(pair1).representation.polynomialResultant.factorizations[0].factors.length,2));
+test("197 pipeline conserve la reconstruction vérifiée",()=>assert.equal(P.analyze(pair1).representation.polynomialResultant.factorizations[0].reconstructionVerified,true));
+test("198 contexte JSON contient les factorisations",()=>assert.equal(JSON.parse(P.analyze(pair1).promptContext).polynomialResultant.factorizations.length,2));
+test("199 pipeline distingue une quadratique sans facteur affine réel",()=>assert.equal(P.analyze("x^2+y^2=1;x^2-y^2=2").representation.polynomialResultant.factorizations[0].status,"no_real_affine_factor_verified"));
+test("200 pipeline ne modifie pas les équations sources",()=>assert.ok(P.analyze(pair1).representation.polynomialResultant.factorizations.every(x=>x.source.includes("="))));
+test("201 pipeline expose le type des facteurs",()=>assert.ok(P.analyze(pair1).stages.polynomialResultant.factorizations.every(x=>x.status==="factored_over_reals")));
