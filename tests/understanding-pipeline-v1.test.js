@@ -249,3 +249,12 @@ test("184 pipeline expose la composante x nulle",()=>assert.equal(P.analyze("x^2
 test("185 étape pipeline signale la dimension positive",()=>assert.equal(P.analyze("x^2+x*y=0;x*y+x=0").stages.polynomialResultant.positiveDimensionalSetDetected,true));
 test("186 pipeline distingue les équations dépendantes",()=>assert.equal(P.analyze("x^2+y^2=9;2*x^2+2*y^2=18").representation.polynomialResultant.status,"dependent_polynomial_equations"));
 test("187 contexte JSON conserve le facteur commun",()=>assert.equal(JSON.parse(P.analyze("x^2+x*y=0;x*y+x=0").promptContext).polynomialResultant.commonFactor.expression,"x"));
+
+
+// Groupe 1.34 — intégration des facteurs affines communs
+test("188 pipeline détecte le facteur affine commun",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialResultant.status,"common_factor_detected"));
+test("189 pipeline expose le type affine",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+4=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialResultant.commonFactor.kind,"common_affine_linear"));
+test("190 étape pipeline expose l'équation affine",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").stages.polynomialResultant.commonFactorEquation,"x+y+1=0"));
+test("191 contexte JSON conserve les coefficients affines",()=>assert.equal(JSON.parse(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").promptContext).polynomialResultant.commonFactor.coefficients.x,1));
+test("192 pipeline garde les intersections non analysées",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialResultant.commonFactor.additionalIntersections,"not_analyzed"));
+test("193 pipeline ne calcule pas de solutions ponctuelles",()=>assert.equal(P.analyze("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").representation.polynomialSystemSolver.solutions.length,0));
