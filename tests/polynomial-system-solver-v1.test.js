@@ -58,23 +58,23 @@ test("50 cas dégénéré ne devient pas une fausse solution",()=>assert.notEqua
 
 
 // Groupe 1.32 — certification numérique des solutions
-test("51 certificat numérique pour chaque solution",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.certificate.status==="verified")));
-test("52 certificat compte les équations sources",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.certificate.verifiedEquationCount===2&&s.certificate.totalEquationCount===2)));
-test("53 résidu relatif fini",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>Number.isFinite(s.certificate.maxRelativeResidual))));
-test("54 tolérance relative explicitée",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.certificate.acceptedRelativeTolerance===1e-7)));
-test("55 précision classée",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>["high_precision","acceptable"].includes(s.certificate.quality))));
-test("56 certification globale présente",()=>assert.equal(solve("x^2+y^2=25\\nx^2-y^2=9").numericalCertification.status,"all_solutions_verified"));
-test("57 nombre de solutions certifiées cohérent",()=>{const r=solve("x^2+y^2=25\\nx^2-y^2=9");assert.equal(r.numericalCertification.verifiedSolutionCount,r.solutions.length);});
-test("58 toutes les valeurs certifiées sont finies",()=>assert.equal(solve("x^2+y^2=25\\nx^2-y^2=9").numericalCertification.finiteSolutions,true));
-test("59 résidu relatif global sous la tolérance",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").numericalCertification.maxRelativeResidual<=1e-7));
-test("60 catégories de précision cohérentes",()=>{const r=solve("x^2+y^2=25\\nx^2-y^2=9");assert.equal(r.numericalCertification.highPrecisionCount+r.numericalCertification.acceptableCount,r.solutions.length);});
-test("61 résidu du résultant fourni pour chaque racine",()=>{const r=solve("x^2+y^2=25\\nx^2-y^2=9");assert.equal(r.rootAnalysis.polynomialResiduals.length,r.rootAnalysis.realRoots.length);});
-test("62 résidus du résultant non négatifs",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").rootAnalysis.polynomialResiduals.every(x=>x.absoluteResidual>=0)));
-test("63 résidu absolu du couple exposé",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.certificate.maxAbsoluteResidual>=0)));
-test("64 résidu relatif par équation conservé",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>Number.isFinite(v.relativeResidual)))));
-test("65 chaque vérification déclare sa tolérance",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>v.tolerance===1e-7))));
-test("66 chaque vérification déclare sa qualité",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>["high_precision","acceptable"].includes(v.quality)))));
-test("67 certification explicitement approchée",()=>assert.equal(solve("x^2+y^2=25\\nx^2-y^2=9").numericalCertification.approximate,true));
+test("51 certificat numérique pour chaque solution",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.certificate.status==="verified")));
+test("52 certificat compte les équations sources",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.certificate.verifiedEquationCount===2&&s.certificate.totalEquationCount===2)));
+test("53 résidu relatif fini",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>Number.isFinite(s.certificate.maxRelativeResidual))));
+test("54 tolérance relative explicitée",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.certificate.acceptedRelativeTolerance===1e-7)));
+test("55 précision classée",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>["high_precision","acceptable"].includes(s.certificate.quality))));
+test("56 certification globale présente",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").numericalCertification.status,"all_solutions_verified"));
+test("57 nombre de solutions certifiées cohérent",()=>{const r=solve("x^2+y^2=25\nx^2-y^2=9");assert.equal(r.numericalCertification.verifiedSolutionCount,r.solutions.length);});
+test("58 toutes les valeurs certifiées sont finies",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").numericalCertification.finiteSolutions,true));
+test("59 résidu relatif global sous la tolérance",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").numericalCertification.maxRelativeResidual<=1e-7));
+test("60 catégories de précision cohérentes",()=>{const r=solve("x^2+y^2=25\nx^2-y^2=9");assert.equal(r.numericalCertification.highPrecisionCount+r.numericalCertification.acceptableCount,r.solutions.length);});
+test("61 résidu du résultant fourni pour chaque racine",()=>{const r=solve("x^2+y^2=25\nx^2-y^2=9");assert.equal(r.rootAnalysis.polynomialResiduals.length,r.rootAnalysis.realRoots.length);});
+test("62 résidus du résultant non négatifs",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").rootAnalysis.polynomialResiduals.every(x=>x.absoluteResidual>=0)));
+test("63 résidu absolu du couple exposé",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.certificate.maxAbsoluteResidual>=0)));
+test("64 résidu relatif par équation conservé",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>Number.isFinite(v.relativeResidual)))));
+test("65 chaque vérification déclare sa tolérance",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>v.tolerance===1e-7))));
+test("66 chaque vérification déclare sa qualité",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.verification.every(v=>["high_precision","acceptable"].includes(v.quality)))));
+test("67 certification explicitement approchée",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").numericalCertification.approximate,true));
 test("68 diagnostics mentionnent le certificat numérique",()=>assert.ok(S.diagnostics().capabilities.some(x=>x.includes("certificat numérique"))));
 test("69 limites excluent la preuve exacte",()=>assert.ok(S.diagnostics().limitations.some(x=>x.includes("preuves exactes"))));
-test("70 solutions certifiées ont toutes des valeurs finies",()=>assert.ok(solve("x^2+y^2=25\\nx^2-y^2=9").solutions.every(s=>s.certificate.allValuesFinite)));
+test("70 solutions certifiées ont toutes des valeurs finies",()=>assert.ok(solve("x^2+y^2=25\nx^2-y^2=9").solutions.every(s=>s.certificate.allValuesFinite)));
