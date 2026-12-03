@@ -104,3 +104,14 @@ test("87 système standard conserve ses quatre solutions",()=>assert.equal(solve
 test("88 facteur monomial reste reconnu",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").commonFactor.kind,"common_monomial"));
 test("89 diagnostic affine ajouté",()=>assert.ok(S.diagnostics().limitations.some(x=>x.includes("composantes communes"))));
 test("90 politique sans solutions calculées",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").policy.solutionsComputed,false));
+
+
+// Groupe 1.35 — propagation des factorisations quadratiques
+test("91 résolveur transmet les factorisations du système à facteur commun",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations.length,2));
+test("92 résolveur conserve la reconstruction du premier polynôme",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations[0].reconstructionVerified,true));
+test("93 résolveur transmet les facteurs du premier polynôme",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations[0].factors.length,2));
+test("94 résolveur garde le statut des quadratiques sans facteur réel",()=>assert.equal(solve("x^2+y^2=1;x^2-y^2=2").factorizations[0].status,"no_real_affine_factor_verified"));
+test("95 résolveur ne change pas le statut du facteur commun",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").status,"common_factor_detected"));
+test("96 résolveur ne prétend pas calculer les solutions ponctuelles",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").policy.solutionsComputed,false));
+test("97 factorisations du résolveur sérialisables",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations)));
+test("98 résolveur conserve les sources des deux polynômes",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations.length,2));
