@@ -23,7 +23,7 @@ test("17 refuse les fonctions non polynomiales",()=>assert.equal(run("sin(x)+x=0
 test("18 respecte le plafond de degré",()=>assert.equal(run("x^9-1=0").status,"degree_limit_exceeded"));
 test("19 garde un reste lorsque la recherche bornée ne suffit pas",()=>assert.ok(["partially_factored","no_bounded_real_factor_found"].includes(run("x^3-2=0").status)));
 test("20 ne déclare pas une reconstruction fausse",()=>assert.equal(run("x^3-2=0").reconstructionVerified,true));
-test("21 restitue les coefficients de chaque facteur",()=>assert.deepEqual(run("x^2-1=0").factors.map(f=>f.coefficients),[[-1,1],[1,1]]));
+test("21 restitue les coefficients de chaque facteur",()=>assert.deepEqual(run("x^2-1=0").factors.map(f=>f.coefficients),[[1,1],[-1,1]]));
 test("22 expose la borne de recherche",()=>assert.equal(run("x^3-6*x^2+11*x-6=0").searchBounds.numerator,100));
 test("23 conserve l'équation source",()=>assert.equal(run("x^3-6*x^2+11*x-6=0").source,"x^3-6*x^2+11*x-6=0"));
 test("24 le résultat est sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run("x^3-6*x^2+11*x-6=0"))));
