@@ -412,3 +412,19 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Limites : une variable, degré ≤ 8, recherche rationnelle bornée, pas de facteurs complexes ni de facteurs irrationnels de degré supérieur à deux.
 - Aucun APK compilé.
 - Validation CI réussie : [workflow 47163012803](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47163012803) — 2 143 tests réussis, 0 échec.
+
+
+## Groupe 1.37 — factorisation polynomiale multivariée
+- Ajout d’un moteur autonome pour les équations polynomiales à exactement deux variables.
+- Conversion déterministe de l’AST en polynôme bivarié creux (coefficients numériques réels).
+- Degré total maximal six, avec refus explicite au-delà de cette borne.
+- Extraction du facteur monomial commun à partir des exposants minimaux.
+- Génération bornée de candidats de facteurs affines à coefficients entiers normalisés de valeur absolue au plus quatre.
+- Division polynomiale bivariée par un facteur affine, en choisissant l’axe de pivot approprié.
+- Extraction répétée des facteurs affines et conservation du quotient résiduel.
+- Vérification de reconstruction par multiplication de tous les facteurs et du reste.
+- Intégration au pipeline, au contexte JSON et au chargement HTML ; correction du doublon de chargement du moteur univarié.
+- Tests ajoutés : 60 tests moteur et 8 tests pipeline.
+- Limites : deux variables, degré total six, facteurs affines bornés ; les facteurs non affines, irrationnels hors recherche et complexes ne sont pas couverts. L’absence de facteur trouvé ne prouve pas l’irréductibilité.
+- Aucun APK compilé.
+- Validation CI : en attente.
