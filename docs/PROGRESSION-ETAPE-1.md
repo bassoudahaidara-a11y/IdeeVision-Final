@@ -411,4 +411,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ajoutés : 25 tests moteur et 6 tests pipeline.
 - Limites : une variable, degré ≤ 8, recherche rationnelle bornée, pas de facteurs complexes ni de facteurs irrationnels de degré supérieur à deux.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47163012803](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47163012803) — 2 143 tests réussis, 0 échec.
