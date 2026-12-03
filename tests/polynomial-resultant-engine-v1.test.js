@@ -48,7 +48,7 @@ test("38 identifie la dimension positive",()=>assert.equal(run(sharedX).commonFa
 test("39 ne prétend pas calculer les intersections résiduelles",()=>assert.equal(run(sharedX).commonFactor.additionalIntersections,"not_analyzed"));
 test("40 détecte le facteur commun y",()=>assert.equal(run("x*y+y^2=0\nx*y+2*y^2=0").commonFactor.expression,"y"));
 test("41 détecte le produit monomial commun xy",()=>assert.equal(run(sharedXY).commonFactor.expression,"x*y"));
-test("42 conserve les puissances du facteur commun",()=>assert.deepEqual(run("x^2=0;2*x^2=0").commonFactor.powers,{x:2,y:0}));
+test("42 conserve les puissances du facteur commun",()=>assert.deepEqual(run("x^2+x*y-x*y=0;2*x^2+x*y-x*y=0").commonFactor.powers,{x:2,y:0}));
 test("43 liste chaque composante du facteur produit",()=>assert.equal(run(sharedXY).commonFactor.components.length,2));
 test("44 détecte les équations polynomiales proportionnelles",()=>assert.equal(run(dependent).status,"dependent_polynomial_equations"));
 test("45 expose le rapport de proportionnalité",()=>assert.equal(run(dependent).commonFactor.ratio,2));
