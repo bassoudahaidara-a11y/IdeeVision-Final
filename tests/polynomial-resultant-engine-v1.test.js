@@ -62,3 +62,23 @@ test("52 ne confond pas système sans facteur commun",()=>assert.equal(run(sampl
 test("53 détecte un facteur commun avec coefficients négatifs",()=>assert.equal(run("-x^2-x*y=0;-2*x^2-3*x*y=0").commonFactor.expression,"x"));
 test("54 ne déclare pas facteur commun si une seule équation contient x",()=>assert.notEqual(run("x^2+y^2=4\nx+y=0").status,"common_factor_detected"));
 test("55 diagnostic mentionne la détection des facteurs monomiaux",()=>assert.ok(R.diagnostics().capabilities.some(x=>x.includes("facteurs monomiaux"))));
+
+
+// Groupe 1.34 — facteurs affines communs non monomiaux
+const obliqueA="x^2+3*x*y+2*y^2+4*x+5*y+3=0;x^2+3*x*y+2*y^2+4*x+5*y+3=0";
+const lineA="x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0";
+test("56 détecte le facteur affine oblique commun",()=>assert.equal(run(lineA).status,"common_factor_detected"));
+test("57 classe le facteur comme affine non monomial",()=>assert.equal(run(lineA).commonFactor.kind,"common_affine_linear"));
+test("58 retrouve x+y+1",()=>assert.equal(run(lineA).commonFactor.equation,"x+y+1=0"));
+test("59 expose les coefficients du facteur",()=>assert.deepEqual(run(lineA).commonFactor.coefficients,{x:1,y:1,constant:1}));
+test("60 décrit une composante de solutions",()=>assert.equal(run(lineA).commonFactor.components[0].equation,"x+y+1=0"));
+test("61 signale la dimension positive",()=>assert.equal(run(lineA).commonFactor.positiveDimensional,true));
+test("62 précise que les intersections résiduelles ne sont pas calculées",()=>assert.equal(run(lineA).commonFactor.additionalIntersections,"not_analyzed"));
+test("63 détecte un facteur affine avec coefficients négatifs",()=>assert.equal(run("x^2-y^2-2*x-3*y+2=0;2*x^2+x*y-y^2-3*x-4*y+2=0").status,"common_factor_detected"));
+test("64 conserve les facteurs monomiaux existants",()=>assert.equal(run("x^2+x*y=0;x*y+x=0").commonFactor.kind,"common_monomial"));
+test("65 ne confond pas deux quadratiques sans facteur commun",()=>assert.equal(run("x^2+y^2=25;x^2-y^2=9").status,"resultant_computed_not_solved"));
+test("66 diagnostic mentionne les facteurs affines",()=>assert.ok(R.diagnostics().capabilities.some(x=>x.includes("facteurs affines communs"))));
+test("67 facteur affine retourné sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run(lineA).commonFactor));
+test("68 ne prétend pas avoir isolé les intersections ponctuelles",()=>assert.equal(run(lineA).commonFactor.additionalIntersections,"not_analyzed"));
+test("69 détection indépendante de l'ordre des équations",()=>assert.equal(run(lineA.split(";").reverse().join(";")).commonFactor.equation,"x+y+1=0"));
+test("70 facteur affine vertical pris en charge",()=>assert.equal(run("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").commonFactor.kind,"common_affine_linear"));
