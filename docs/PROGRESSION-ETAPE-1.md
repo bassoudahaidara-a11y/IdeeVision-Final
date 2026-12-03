@@ -397,4 +397,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ajoutés : 20 tests moteur, 8 tests résolveur et 8 tests pipeline.
 - Limites : polynômes bivariés de degré total deux ; deux facteurs affines réels uniquement ; vérification numérique tolérancée.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47161297751](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47161297751) — 2 112 tests réussis, 0 échec.
