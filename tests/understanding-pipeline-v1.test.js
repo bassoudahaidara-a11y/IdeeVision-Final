@@ -261,6 +261,7 @@ test("193 pipeline ne calcule pas de solutions ponctuelles",()=>assert.equal(P.a
 
 
 // Groupe 1.35 — intégration des factorisations quadratiques
+const pair1="x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0";
 test("194 pipeline expose deux factorisations indépendantes",()=>assert.equal(P.analyze(pair1).representation.polynomialResultant.factorizations.length,2));
 test("195 pipeline expose le nombre de quadratiques factorisés",()=>assert.equal(P.analyze(pair1).stages.polynomialResultant.factorizationCount,2));
 test("196 pipeline transmet les deux facteurs du premier polynôme",()=>assert.equal(P.analyze(pair1).representation.polynomialResultant.factorizations[0].factors.length,2));
