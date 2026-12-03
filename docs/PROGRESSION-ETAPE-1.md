@@ -427,4 +427,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ajoutés : 60 tests moteur et 8 tests pipeline.
 - Limites : deux variables, degré total six, facteurs affines bornés ; les facteurs non affines, irrationnels hors recherche et complexes ne sont pas couverts. L’absence de facteur trouvé ne prouve pas l’irréductibilité.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47180219887](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47180219887) — 2 211 tests réussis, 0 échec.
