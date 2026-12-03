@@ -7,7 +7,8 @@ function analyze(input){
  if(!source)return {engine:"IdeeVisionUnderstandingPipeline",version:VERSION,offline:true,source,ready:false,stages:{},issues:[{code:"empty_request"}],policy:{physicsApplied:false,externalAIUsed:false}};
  const PF=root.IdeeVisionPolynomialFactorization,INQ=root.IdeeVisionInequalitySolver,INQS=root.IdeeVisionInequalitySystemSolver,RATI=root.IdeeVisionRationalInequalitySolver,PARM=root.IdeeVisionParametricInequalitySolver,PEQ=root.IdeeVisionParametricEquationSystemSolver,NLS=root.IdeeVisionNonlinearSystemSolver,PR=root.IdeeVisionPolynomialResultant,PS=root.IdeeVisionPolynomialSystemSolver,EQ=root.IdeeVisionEquationSolver,SYM=root.IdeeVisionSymbolicAlgebra,NUM=root.IdeeVisionNumericMath,FN=root.IdeeVisionFunctionModel,V=root.IdeeVisionVectorMatrixModel,Z=root.IdeeVisionAlgebraicStructures,X=root.IdeeVisionMathExpressionModel,U=root.IdeeVisionQuantityModel,S=root.IdeeVisionSpatialModel,T=root.IdeeVisionTimeModel,E=root.IdeeVisionEvidenceTrace,K=root.IdeeVisionKnowledgeRegistry,F=root.IdeeVisionFrenchUnderstanding,G=root.IdeeVisionFrenchGrammarSemantics,I=root.IdeeVisionIntentUnderstanding,O=root.IdeeVisionObjectModel,A=root.IdeeVisionActionModel,R=root.IdeeVisionRelationGraph,Q=root.IdeeVisionReferenceResolver,C=root.IdeeVisionComplexClauseAnalyzer,L=root.IdeeVisionLogicalReasoner,M=root.IdeeVisionReasoningChains;
  const missing=[];
- if(!PF)missing.push("polynomial_factorization_engine");\n if(!F)missing.push("french_foundation");
+ if(!PF)missing.push("polynomial_factorization_engine");
+ if(!F)missing.push("french_foundation");
  if(!G)missing.push("french_grammar");
  if(!I)missing.push("intent_understanding");
  if(!O)missing.push("object_model");
@@ -66,7 +67,8 @@ function analyze(input){
  const equationSolver=EQ.analyze(String(input==null?"":input),X,SYM,NUM);
  const parametricEquationSystemSolver=PEQ.analyze(String(input==null?"":input),X);
  const nonlinearSystemSolver=NLS.analyze(String(input==null?"":input),X,NUM);
- const polynomialResultant=PR.analyze(String(input==null?"":input),X);\n const polynomialFactorization=PF.analyze(String(input==null?"":input),X);
+ const polynomialResultant=PR.analyze(String(input==null?"":input),X);
+ const polynomialFactorization=PF.analyze(String(input==null?"":input),X);
  const polynomialSystemSolver=PS.solve(String(input==null?"":input),PR,X,NUM);
  const inequalitySolver=INQ.analyze(String(input==null?"":input),X,SYM);
  const inequalitySystemSolver=INQS.analyze(String(input==null?"":input),INQ,X,SYM);
