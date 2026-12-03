@@ -272,7 +272,9 @@ test("199 pipeline distingue une quadratique sans facteur affine réel",()=>asse
 test("200 pipeline ne modifie pas les équations sources",()=>assert.ok(P.analyze(pair1).representation.polynomialResultant.factorizations.every(x=>x.source.includes("="))));
 test("201 pipeline expose le type des facteurs",()=>assert.ok(P.analyze(pair1).stages.polynomialResultant.factorizations.every(x=>x.status==="factored_over_reals")));
 
-\n// Groupe 1.36 — intégration du moteur de factorisation univariée
+
+
+// Groupe 1.36 — intégration du moteur de factorisation univariée
 test("202 pipeline expose la factorisation d'un cubique",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").representation.polynomialFactorization.status,"fully_factored_over_reals"));
 test("203 pipeline expose les trois facteurs",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").stages.polynomialFactorization.factorCount,3));
 test("204 pipeline transmet la vérification de reconstruction",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").stages.polynomialFactorization.reconstructionVerified,true));
