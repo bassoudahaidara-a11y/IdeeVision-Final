@@ -21,7 +21,7 @@ Renforcer la fiabilité des systèmes polynomiaux résolus par résultant, sans 
 ## Tests
 - 20 tests ciblés ajoutés.
 - 6 tests d'intégration pipeline ajoutés.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47157915193](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47157915193) — 2 008 tests réussis, 0 échec.
 - APK : non compilé.
 
 ## Limite scientifique
