@@ -82,3 +82,28 @@ test("67 facteur affine retourné sérialisable",()=>assert.doesNotThrow(()=>JSO
 test("68 ne prétend pas avoir isolé les intersections ponctuelles",()=>assert.equal(run(lineA).commonFactor.additionalIntersections,"not_analyzed"));
 test("69 détection indépendante de l'ordre des équations",()=>assert.equal(run(lineA.split(";").reverse().join(";")).commonFactor.equation,"x+y+1=0"));
 test("70 facteur affine vertical pris en charge",()=>assert.equal(run("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").commonFactor.kind,"common_affine_linear"));
+
+
+// Groupe 1.35 — factorisation séparée de chaque quadratique
+const pair1="x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0";
+const pair2="x^2-y^2-2*x-3*y+2=0; x^2+2*x*y+y^2-4*x-4*y+3=0";
+test("71 factorise le premier polynôme en deux facteurs affines",()=>assert.equal(run(pair1).factorizations[0].status,"factored_over_reals"));
+test("72 reconstruit le premier polynôme",()=>assert.equal(run(pair1).factorizations[0].reconstructionVerified,true));
+test("73 retourne deux facteurs pour le premier polynôme",()=>assert.equal(run(pair1).factorizations[0].factors.length,2));
+test("74 factorise le second polynôme indépendamment",()=>assert.equal(run(pair1).factorizations[1].status,"factored_over_reals"));
+test("75 vérifie aussi la reconstruction du second",()=>assert.equal(run(pair1).factorizations[1].reconstructionVerified,true));
+test("76 restitue x+y+1 parmi les facteurs",()=>assert.ok(run(pair1).factorizations[0].factors.some(x=>x.expression==="x+y+1")));
+test("77 restitue x+2y+3 parmi les facteurs",()=>assert.ok(run(pair1).factorizations[0].factors.some(x=>x.expression==="x+2y+3")));
+test("78 restitue 2x-y+4 parmi les facteurs",()=>assert.ok(run(pair1).factorizations[1].factors.some(x=>x.expression==="2x-y+4")));
+test("79 signale un quadratique réel sans facteur affine vérifié",()=>assert.equal(run("x^2+y^2=1;x^2-y^2=2").factorizations[0].status,"no_real_affine_factor_verified"));
+test("80 ne déclare pas une factorisation non vérifiée",()=>assert.equal(run("x^2+y^2=1;x^2-y^2=2").factorizations[0].reconstructionVerified,false));
+test("81 garde les équations sources avec leurs factorisations",()=>assert.ok(run(pair1).factorizations.every(x=>typeof x.source==="string")));
+test("82 chaque facteur expose ses coefficients",()=>assert.deepEqual(run(pair1).factorizations[0].factors[0].coefficients,{x:1,y:1,constant:1}));
+test("83 le facteur affine conserve un terme constant nul",()=>assert.ok(run("x^2-y^2=0;x^2+y^2=2").factorizations[0].factors.some(x=>x.expression==="x-y")));
+test("84 le facteur affine vertical est détecté",()=>assert.equal(run("x^2-y^2=0;x^2+y^2=2").factorizations[0].status,"factored_over_reals"));
+test("85 la factorisation est indépendante de l'équation voisine",()=>assert.equal(run("x^2+3*x*y+2*y^2+4*x+5*y+3=0;x^2+y^2=2").factorizations[0].status,"factored_over_reals"));
+test("86 un polynôme linéaire est classé hors périmètre quadratique",()=>assert.equal(run("x+y=1;x^2+y^2=2").factorizations[0].status,"not_quadratic"));
+test("87 les coefficients négatifs sont conservés",()=>assert.equal(run("-x^2-3*x*y-2*y^2-4*x-5*y-3=0;-x^2-y^2=1").factorizations[0].status,"factored_over_reals"));
+test("88 le résultat de factorisation est sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run(pair1).factorizations)));
+test("89 chaque factorisation précise sa méthode",()=>assert.ok(run(pair1).factorizations.every(x=>x.method.includes("reconstruction"))));
+test("90 diagnostic décrit la reconstruction",()=>assert.ok(R.diagnostics().capabilities.some(x=>x.includes("vérification de reconstruction"))));
