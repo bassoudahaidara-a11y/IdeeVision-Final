@@ -27,5 +27,5 @@ Cette factorisation est limitée aux polynômes bivariés réels de degré total
 - 15 tests moteur.
 - 10 tests résolveur.
 - 6 tests pipeline.
-- Validation CI en attente.
+- Validation CI réussie : [workflow 47160208524](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47160208524) — 2 075 tests réussis, 0 échec.
 - Aucun APK compilé.
