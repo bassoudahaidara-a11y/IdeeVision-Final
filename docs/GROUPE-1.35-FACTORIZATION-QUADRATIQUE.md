@@ -27,5 +27,5 @@ Le moteur ne prétend pas réaliser une factorisation polynomiale générale. Il
 - 20 tests ciblés moteur.
 - 8 tests résolveur.
 - 8 tests pipeline.
-- Validation CI en attente.
+- Validation CI réussie : [workflow 47161297751](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47161297751) — 2 112 tests réussis, 0 échec.
 - Aucun APK compilé.
