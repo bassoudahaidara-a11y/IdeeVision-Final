@@ -28,7 +28,7 @@ const RationalInequalitySolver=require("../app/src/main/assets/understanding/rat
 const ParametricInequalitySolver=require("../app/src/main/assets/understanding/parametric-inequality-solver-v1.js");
 const ParametricEquationSystemSolver=require("../app/src/main/assets/understanding/parametric-equation-system-solver-v1.js");
 const NonlinearSystemSolver=require("../app/src/main/assets/understanding/nonlinear-system-solver-v1.js");
-const PolynomialResultant=require("../app/src/main/assets/understanding/polynomial-resultant-engine-v1.js");
+const PolynomialResultant=require("../app/src/main/assets/understanding/polynomial-resultant-engine-v1.js");\nconst PolynomialFactorization=require("../app/src/main/assets/understanding/polynomial-factorization-engine-v1.js");
 const PolynomialSystemSolver=require("../app/src/main/assets/understanding/polynomial-system-solver-v1.js");
 const P=require("../app/src/main/assets/understanding/understanding-pipeline-v1.js");
 test("1 pipeline disponible sans réseau",()=>assert.equal(P.diagnostics().offline,true));
@@ -270,3 +270,11 @@ test("198 contexte JSON contient les factorisations",()=>assert.equal(JSON.parse
 test("199 pipeline distingue une quadratique sans facteur affine réel",()=>assert.equal(P.analyze("x^2+y^2=1;x^2-y^2=2").representation.polynomialResultant.factorizations[0].status,"no_real_affine_factor_verified"));
 test("200 pipeline ne modifie pas les équations sources",()=>assert.ok(P.analyze(pair1).representation.polynomialResultant.factorizations.every(x=>x.source.includes("="))));
 test("201 pipeline expose le type des facteurs",()=>assert.ok(P.analyze(pair1).stages.polynomialResultant.factorizations.every(x=>x.status==="factored_over_reals")));
+
+\n// Groupe 1.36 — intégration du moteur de factorisation univariée
+test("202 pipeline expose la factorisation d'un cubique",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").representation.polynomialFactorization.status,"fully_factored_over_reals"));
+test("203 pipeline expose les trois facteurs",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").stages.polynomialFactorization.factorCount,3));
+test("204 pipeline transmet la vérification de reconstruction",()=>assert.equal(P.analyze("x^3-6*x^2+11*x-6=0").stages.polynomialFactorization.reconstructionVerified,true));
+test("205 contexte JSON conserve les racines",()=>assert.equal(JSON.parse(P.analyze("x^3-6*x^2+11*x-6=0").promptContext).polynomialFactorization.factors.length,3));
+test("206 pipeline distingue les systèmes multivariés hors périmètre",()=>assert.equal(P.analyze("x^2+y^2=1").representation.polynomialFactorization.status,"unsupported_input"));
+test("207 pipeline expose le reste quadratique non réel",()=>assert.equal(P.analyze("x^2+1=0").representation.polynomialFactorization.status,"no_bounded_real_factor_found"));
