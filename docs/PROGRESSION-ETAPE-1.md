@@ -373,3 +373,15 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Limites : cette version ne factorise pas encore tous les facteurs affines non monomiaux ; les intersections isolées supplémentaires à une composante commune restent non calculées.
 - Aucun APK compilé.
 - Validation CI réussie : [workflow 47159230153](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47159230153) — 2 044 tests réussis, 0 échec.
+
+
+## Groupe 1.34 — factorisation affine commune
+- Détection de facteurs affines non monomiaux partagés par deux polynômes quadratiques bivariés réels.
+- Factorisation candidate par calcul du discriminant considéré comme polynôme de la seconde variable ; validation numérique de la forme carré affine.
+- Comparaison et normalisation des facteurs linéaires des deux polynômes.
+- Restitution de l'équation du facteur commun, de ses coefficients et de la composante de solutions correspondante.
+- Transmission au résolveur et au pipeline ; aucune solution ponctuelle inventée.
+- Tests ajoutés : 15 tests moteur, 10 tests résolveur et 6 tests d'intégration.
+- Limites : degrés totaux au plus deux ; facteurs affines réels seulement lorsque le discriminant est un carré affine à la tolérance déclarée ; intersections isolées supplémentaires non calculées.
+- Aucun APK compilé.
+- Validation CI : en attente.
