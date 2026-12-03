@@ -231,3 +231,12 @@ test("172 contexte JSON contient les solutions vérifiées",()=>assert.equal(JSO
 test("173 pipeline distingue un système sans racine réelle",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2+x*y+y^2=10").representation.polynomialSystemSolver.status,"no_real_solution"));
 test("174 pipeline conserve le résultat du résultant initial",()=>assert.ok(P.analyze("x^2+y^2=25\nx^2-y^2=9").representation.polynomialResultant.resultant));
 test("175 pipeline ne lance aucune physique pour résoudre les équations",()=>assert.equal(P.analyze("x^2+y^2=25\nx^2-y^2=9").policy.physicsApplied,false));
+
+
+// Groupe 1.32 — intégration de la certification numérique
+test("176 pipeline expose la certification des solutions",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").representation.polynomialSystemSolver.numericalCertification.status,"all_solutions_verified"));
+test("177 pipeline compte les couples certifiés",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").stages.polynomialSystemSolver.certifiedSolutionCount,4));
+test("178 pipeline expose le statut de certification",()=>assert.equal(P.analyze("x^2+y^2=25\\nx^2-y^2=9").stages.polynomialSystemSolver.certificationStatus,"all_solutions_verified"));
+test("179 pipeline expose le résidu relatif maximal",()=>assert.ok(P.analyze("x^2+y^2=25\\nx^2-y^2=9").stages.polynomialSystemSolver.maxRelativeResidual<=1e-7));
+test("180 contexte JSON conserve les certificats individuels",()=>assert.equal(JSON.parse(P.analyze("x^2+y^2=25\\nx^2-y^2=9").promptContext).polynomialSystemSolver.solutions[0].certificate.status,"verified"));
+test("181 pipeline précise le caractère approché",()=>assert.equal(JSON.parse(P.analyze("x^2+y^2=25\\nx^2-y^2=9").promptContext).polynomialSystemSolver.numericalCertification.approximate,true));
