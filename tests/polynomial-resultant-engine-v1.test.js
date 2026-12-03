@@ -98,7 +98,7 @@ test("78 restitue 2x-y+4 parmi les facteurs",()=>assert.ok(run(pair1).factorizat
 test("79 signale un quadratique réel sans facteur affine vérifié",()=>assert.equal(run("x^2+y^2=1;x^2-y^2=2").factorizations[0].status,"no_real_affine_factor_verified"));
 test("80 ne déclare pas une factorisation non vérifiée",()=>assert.equal(run("x^2+y^2=1;x^2-y^2=2").factorizations[0].reconstructionVerified,false));
 test("81 garde les équations sources avec leurs factorisations",()=>assert.ok(run(pair1).factorizations.every(x=>typeof x.source==="string")));
-test("82 chaque facteur expose ses coefficients",()=>assert.ok(run(pair1).factorizations[0].factors.some(x=>JSON.stringify(x.coefficients)===JSON.stringify({x:1,y:1,constant:1}))));
+test("82 chaque facteur expose ses coefficients",()=>assert.ok(run(pair1).factorizations[0].factors.some(x=>x.coefficients.x===1&&x.coefficients.y===1&&x.coefficients.constant===1)));
 test("83 le facteur affine conserve un terme constant nul",()=>assert.ok(run("x^2-y^2=0;x^2+y^2=2").factorizations[0].factors.some(x=>x.expression==="x-y")));
 test("84 le facteur affine vertical est détecté",()=>assert.equal(run("x^2-y^2=0;x^2+y^2=2").factorizations[0].status,"factored_over_reals"));
 test("85 la factorisation est indépendante de l'équation voisine",()=>assert.equal(run("x^2+3*x*y+2*y^2+4*x+5*y+3=0;x^2+y^2=2").factorizations[0].status,"factored_over_reals"));
