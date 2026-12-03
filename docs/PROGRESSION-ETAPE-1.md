@@ -384,4 +384,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ajoutés : 15 tests moteur, 10 tests résolveur et 6 tests d'intégration.
 - Limites : degrés totaux au plus deux ; facteurs affines réels seulement lorsque le discriminant est un carré affine à la tolérance déclarée ; intersections isolées supplémentaires non calculées.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47160208524](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47160208524) — 2 075 tests réussis, 0 échec.
