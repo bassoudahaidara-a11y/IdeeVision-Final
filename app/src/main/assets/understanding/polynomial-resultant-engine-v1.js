@@ -66,7 +66,7 @@ function cofactorFor(terms,line,vars){
  const predicted=[a*d,a*e+b*d,b*e,a*f+c*d,b*f+c*e,c*f],actual=[A,B,C,D,E,F];
  if(!predicted.every((v,i)=>close(v,actual[i])))return null;
  const q=[d,e,f],first=q.find(v=>Math.abs(v)>EPS);if(!first)return null;
- return q.map(v=>clean(v/first));
+ return q.map(clean);
 }
 function factorizeQuadratic(terms,vars){
  const degree=Math.max(0,...[...terms.keys()].map(k=>k.split(",").map(Number).reduce((a,b)=>a+b,0)));
