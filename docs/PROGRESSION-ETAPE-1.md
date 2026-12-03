@@ -361,3 +361,15 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Limite : une certification numérique avec tolérance ne constitue pas une preuve algébrique exacte ; les résultats restent des approximations réelles.
 - Aucun APK compilé.
 - Validation CI réussie : [workflow 47157915193](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47157915193) — 2 008 tests réussis, 0 échec.
+
+
+## Groupe 1.33 — détection des facteurs polynomiaux communs
+- Le moteur de résultant détecte les facteurs monomiaux communs aux deux polynômes, notamment x, y et leurs produits/puis­sances.
+- Les composantes correspondantes du lieu de solutions sont explicitées, par exemple x=0 pour un facteur x.
+- Les équations polynomiales proportionnelles sont reconnues comme dépendantes et leur rapport est exposé ; elles décrivent le même ensemble de zéros.
+- Le résolveur transmet ces statuts sans inventer de solutions ponctuelles ni prétendre avoir calculé les intersections isolées éventuelles.
+- Le pipeline expose le type de facteur commun et le statut de dimension positive.
+- Tests ajoutés : 20 tests moteur de résultant, 10 tests résolveur et 6 tests d'intégration pipeline.
+- Limites : cette version ne factorise pas encore tous les facteurs affines non monomiaux ; les intersections isolées supplémentaires à une composante commune restent non calculées.
+- Aucun APK compilé.
+- Validation CI : en attente.
