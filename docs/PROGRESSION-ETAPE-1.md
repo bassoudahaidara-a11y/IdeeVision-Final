@@ -349,3 +349,15 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Déduplication des couples, détection des systèmes sans racine réelle et signalement des cas dégénérés.
 - Tests ciblés ajoutés : 50 ; tests d'intégration pipeline ajoutés : 6.
 - Validation CI réussie : [workflow 46459579455](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/46459579455) — 1 982 tests réussis, 0 échec. Aucun APK compilé.
+
+
+## Groupe 1.32 — certification numérique et contrôle de stabilité des solutions polynomiales
+- Renforcement du résolveur : résidu absolu et relatif pour chaque équation source, tolérance relative explicitée et contrôle des valeurs finies.
+- Chaque couple vérifié reçoit un certificat numérique avec nombre d'équations validées, qualité (précision haute ou acceptable), résidu maximal et tolérance appliquée.
+- Le résultat global expose les solutions certifiées, leur qualité, le résidu relatif maximal et le caractère approché de la validation.
+- Les racines isolées du résultant exposent également leur résidu polynomial.
+- Le pipeline transmet le statut de certification, le nombre de couples certifiés et le résidu relatif maximal.
+- Tests ciblés ajoutés : 20 ; tests d'intégration pipeline ajoutés : 6.
+- Limite : une certification numérique avec tolérance ne constitue pas une preuve algébrique exacte ; les résultats restent des approximations réelles.
+- Aucun APK compilé.
+- Validation CI : en attente.
