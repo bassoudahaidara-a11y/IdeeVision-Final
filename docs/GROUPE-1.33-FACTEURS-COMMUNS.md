@@ -41,5 +41,5 @@ Les facteurs communs généraux non monomiaux (par exemple une droite oblique) n
 - 20 tests ciblés du moteur de résultant.
 - 10 tests ciblés du résolveur.
 - 6 tests d'intégration pipeline.
-- CI : en attente.
+- CI réussie : [workflow 47159230153](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47159230153) — 2 044 tests réussis, 0 échec.
 - Aucun APK compilé.
