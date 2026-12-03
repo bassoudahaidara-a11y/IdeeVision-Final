@@ -19,7 +19,7 @@ function polynomial(n,variable){
  if(n.operator==="+")return add(a,b);if(n.operator==="-")return add(a,b,-1);
  if(["*","×","·"].includes(n.operator))return mul(a,b);
  if(["/","÷"].includes(n.operator)){if(b.length!==1||Math.abs(b[0])<EPS)return {error:"numeric_denominator_required"};return scale(a,1/b[0]);}
- if(n.operator==="^"){if(b.length!==1||!Number.isInteger(b[0])||b[0]<0||b[0]>MAX_DEGREE)return {error:"integer_power_zero_to_eight_required"};let out=[1];for(let i=0;i<b[0];i++){out=mul(out,a);if(out.error)return out;}return out;}
+ if(n.operator==="^"){if(b.length!==1||!Number.isInteger(b[0])||b[0]<0)return {error:"integer_power_required"};if(b[0]>MAX_DEGREE)return {error:"degree_limit_exceeded"};let out=[1];for(let i=0;i<b[0];i++){out=mul(out,a);if(out.error)return out;}return out;}
  return {error:"unsupported_operator"};
 }
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
@@ -46,12 +46,12 @@ function analyze(source,MathModel){
  const ast=un(parsed.ast);if(!ast||ast.type!=="binary"||!["=","=="].includes(ast.operator))return {...base,status:"unsupported_input",issues:[{code:"equation_required"}]};
  const vars=parsed.variables.map(x=>x.name).filter((x,i,a)=>a.indexOf(x)===i);
  if(vars.length!==1)return {...base,status:"unsupported_input",issues:[{code:vars.length?"exactly_one_variable_required":"one_variable_required"}]};
- const variable=vars[0],left=polynomial(ast.left,variable),right=polynomial(ast.right,variable);if(left.error||right.error)return {...base,variable,status:"unsupported_polynomial",issues:[{code:left.error||right.error}]};
+ const variable=vars[0],left=polynomial(ast.left,variable),right=polynomial(ast.right,variable);if(left.error||right.error){const code=left.error||right.error;return {...base,variable,status:code==="degree_limit_exceeded"?"degree_limit_exceeded":"unsupported_polynomial",issues:[{code}]};}
  const original=add(left,right,-1),degree=original.length-1;
  if(degree<1)return {...base,variable,degree,status:"constant_or_identity_equation",issues:[{code:"non_positive_polynomial_degree"}]};
  if(degree>MAX_DEGREE)return {...base,variable,degree,status:"degree_limit_exceeded",issues:[{code:"maximum_degree_eight"}]};
  const factors=[];let remainder=original.slice(),steps=0;
- while(remainder.length>3&&steps<MAX_DEGREE){
+ while(remainder.length>1&&steps<MAX_DEGREE){
   let found=null;for(const candidate of CANDIDATES){const q=divideRoot(remainder,candidate);if(q){found={root:candidate,quotient:q};break;}}
   if(!found)break;
   factors.push({kind:"real_linear",root:clean(found.root),coefficients:[clean(-found.root),1],expression:expressionFor(found.root,variable),multiplicity:1,method:"bounded_rational_root_search"});remainder=found.quotient;steps++;
