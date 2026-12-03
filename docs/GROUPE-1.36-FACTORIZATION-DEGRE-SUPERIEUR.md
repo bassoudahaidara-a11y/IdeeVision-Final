@@ -26,5 +26,5 @@ La recherche rationnelle est bornée aux numérateurs et dénominateurs de valeu
 ## Tests
 - 25 tests moteur.
 - 6 tests pipeline.
-- Validation CI en attente.
+- Validation CI réussie : [workflow 47163012803](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47163012803) — 2 143 tests réussis, 0 échec.
 - Aucun APK compilé.
