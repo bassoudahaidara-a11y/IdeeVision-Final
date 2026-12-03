@@ -41,14 +41,14 @@ test("35 dépendance des deux équations à la variable choisie",()=>assert.ok(r
 
 
 // Groupe 1.33 — facteurs communs et ensembles de solutions de dimension positive
-const sharedX="x^2+x*y=0\\nx*y+x=0",sharedXY="x^2*y+x*y^2=0\\nx*y+x*y^2=0",dependent="x^2+y^2=9\\n2*x^2+2*y^2=18";
+const sharedX="x^2+x*y=0\nx*y+x=0",sharedXY="x^2*y+x*y^2=0\nx*y+x*y^2=0",dependent="x^2+y^2=9\n2*x^2+2*y^2=18";
 test("36 détecte le facteur commun x",()=>{const r=run(sharedX);assert.equal(r.status,"common_factor_detected");assert.equal(r.commonFactor.expression,"x");});
 test("37 indique la composante x=0",()=>assert.equal(run(sharedX).commonFactor.components[0].equation,"x=0"));
 test("38 identifie la dimension positive",()=>assert.equal(run(sharedX).commonFactor.positiveDimensional,true));
 test("39 ne prétend pas calculer les intersections résiduelles",()=>assert.equal(run(sharedX).commonFactor.additionalIntersections,"not_analyzed"));
-test("40 détecte le facteur commun y",()=>assert.equal(run("x*y+y^2=0\\nx*y+2*y^2=0").commonFactor.expression,"y"));
+test("40 détecte le facteur commun y",()=>assert.equal(run("x*y+y^2=0\nx*y+2*y^2=0").commonFactor.expression,"y"));
 test("41 détecte le produit monomial commun xy",()=>assert.equal(run(sharedXY).commonFactor.expression,"x*y"));
-test("42 conserve les puissances du facteur commun",()=>assert.deepEqual(run("x^2*y+x^3*y^2=0\\nx^2*y+2*x^3*y^2=0").commonFactor.powers,{x:2,y:1}));
+test("42 conserve les puissances du facteur commun",()=>assert.deepEqual(run("x^2*y+x^3*y^2=0\nx^2*y+2*x^3*y^2=0").commonFactor.powers,{x:2,y:1}));
 test("43 liste chaque composante du facteur produit",()=>assert.equal(run(sharedXY).commonFactor.components.length,2));
 test("44 détecte les équations polynomiales proportionnelles",()=>assert.equal(run(dependent).status,"dependent_polynomial_equations"));
 test("45 expose le rapport de proportionnalité",()=>assert.equal(run(dependent).commonFactor.ratio,2));
@@ -59,6 +59,6 @@ test("49 préserve les deux équations sources avec facteur commun",()=>assert.e
 test("50 sortie commune sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run(sharedX))));
 test("51 aucun faux résultant numérique en présence du facteur commun",()=>assert.equal(run(sharedX).resultant,null));
 test("52 ne confond pas système sans facteur commun",()=>assert.equal(run(sample).status,"resultant_computed_not_solved"));
-test("53 détecte un facteur commun avec coefficients négatifs",()=>assert.equal(run("-x^2-x*y=0\\n-2*x^2-3*x*y=0").commonFactor.expression,"x"));
-test("54 ne déclare pas facteur commun si une seule équation contient x",()=>assert.notEqual(run("x^2+y^2=4\\nx+y=0").status,"common_factor_detected"));
+test("53 détecte un facteur commun avec coefficients négatifs",()=>assert.equal(run("-x^2-x*y=0\n-2*x^2-3*x*y=0").commonFactor.expression,"x"));
+test("54 ne déclare pas facteur commun si une seule équation contient x",()=>assert.notEqual(run("x^2+y^2=4\nx+y=0").status,"common_factor_detected"));
 test("55 diagnostic mentionne la détection des facteurs monomiaux",()=>assert.ok(R.diagnostics().capabilities.some(x=>x.includes("facteurs monomiaux"))));
