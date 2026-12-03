@@ -78,7 +78,7 @@ test("63 détecte un facteur affine avec coefficients négatifs",()=>assert.equa
 test("64 conserve les facteurs monomiaux existants",()=>assert.equal(run("x^2+x*y=0;x*y+x=0").commonFactor.kind,"common_monomial"));
 test("65 ne confond pas deux quadratiques sans facteur commun",()=>assert.equal(run("x^2+y^2=25;x^2-y^2=9").status,"resultant_computed_not_solved"));
 test("66 diagnostic mentionne les facteurs affines",()=>assert.ok(R.diagnostics().capabilities.some(x=>x.includes("facteurs affines communs"))));
-test("67 facteur affine retourné sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run(lineA).commonFactor));
+test("67 facteur affine retourné sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(run(lineA).commonFactor)));
 test("68 ne prétend pas avoir isolé les intersections ponctuelles",()=>assert.equal(run(lineA).commonFactor.additionalIntersections,"not_analyzed"));
 test("69 détection indépendante de l'ordre des équations",()=>assert.equal(run(lineA.split(";").reverse().join(";")).commonFactor.equation,"x+y+1=0"));
 test("70 facteur affine vertical pris en charge",()=>assert.equal(run("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").commonFactor.kind,"common_affine_linear"));
