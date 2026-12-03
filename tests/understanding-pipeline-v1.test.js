@@ -28,7 +28,8 @@ const RationalInequalitySolver=require("../app/src/main/assets/understanding/rat
 const ParametricInequalitySolver=require("../app/src/main/assets/understanding/parametric-inequality-solver-v1.js");
 const ParametricEquationSystemSolver=require("../app/src/main/assets/understanding/parametric-equation-system-solver-v1.js");
 const NonlinearSystemSolver=require("../app/src/main/assets/understanding/nonlinear-system-solver-v1.js");
-const PolynomialResultant=require("../app/src/main/assets/understanding/polynomial-resultant-engine-v1.js");\nconst PolynomialFactorization=require("../app/src/main/assets/understanding/polynomial-factorization-engine-v1.js");
+const PolynomialResultant=require("../app/src/main/assets/understanding/polynomial-resultant-engine-v1.js");
+const PolynomialFactorization=require("../app/src/main/assets/understanding/polynomial-factorization-engine-v1.js");
 const PolynomialSystemSolver=require("../app/src/main/assets/understanding/polynomial-system-solver-v1.js");
 const P=require("../app/src/main/assets/understanding/understanding-pipeline-v1.js");
 test("1 pipeline disponible sans réseau",()=>assert.equal(P.diagnostics().offline,true));
