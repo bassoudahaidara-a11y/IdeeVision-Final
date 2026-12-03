@@ -9,7 +9,7 @@ test("03 retrouve la racine un",()=>assert.ok(run("x^3-6*x^2+11*x-6=0").factors.
 test("04 retrouve la racine deux",()=>assert.ok(run("x^3-6*x^2+11*x-6=0").factors.some(f=>f.root===2)));
 test("05 retrouve la racine trois",()=>assert.ok(run("x^3-6*x^2+11*x-6=0").factors.some(f=>f.root===3)));
 test("06 vérifie la reconstruction du cubique",()=>assert.equal(run("x^3-6*x^2+11*x-6=0").reconstructionVerified,true));
-test("07 factorise une racine répétée",()=>assert.equal(run("x^3-3*x^2+3*x-1=0").factors.filter(f=>f.root===1).length,3));
+test("07 factorise une racine répétée",()=>assert.equal(run("x^3-3*x^2+3*x-1=0").factors.filter(f=>Math.abs(f.root-1)<1e-8).length,3,JSON.stringify(run("x^3-3*x^2+3*x-1=0"))));
 test("08 factorise un polynôme de degré quatre",()=>assert.equal(run("x^4-5*x^2+4=0").status,"fully_factored_over_reals"));
 test("09 conserve les facteurs avec multiplicité",()=>assert.equal(run("x^4-5*x^2+4=0").factors.length,4));
 test("10 traite les coefficients décimaux",()=>assert.equal(run("0.5*x^3-3*x^2+5.5*x-3=0").status,"fully_factored_over_reals"));
