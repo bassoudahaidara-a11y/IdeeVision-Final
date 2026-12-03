@@ -115,3 +115,5 @@ test("95 résolveur ne change pas le statut du facteur commun",()=>assert.equal(
 test("96 résolveur ne prétend pas calculer les solutions ponctuelles",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").policy.solutionsComputed,false));
 test("97 factorisations du résolveur sérialisables",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations)));
 test("98 résolveur conserve les sources des deux polynômes",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").factorizations.length,2));
+
+test("99 résolveur transmet aussi les facteurs d'un système sans facteur commun",()=>assert.equal(solve("x^2+y^2=1;x^2-y^2=2").factorizations.length,2));
