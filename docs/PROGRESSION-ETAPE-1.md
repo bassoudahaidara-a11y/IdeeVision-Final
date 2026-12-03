@@ -398,3 +398,17 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Limites : polynômes bivariés de degré total deux ; deux facteurs affines réels uniquement ; vérification numérique tolérancée.
 - Aucun APK compilé.
 - Validation CI réussie : [workflow 47161297751](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47161297751) — 2 112 tests réussis, 0 échec.
+
+\n## Groupe 1.36 — factorisation univariée de degré supérieur
+- Création d'un moteur autonome de factorisation polynomiale univariée réelle, de degré maximal huit.
+- Lecture des équations à une inconnue et conversion de l'AST en coefficients ordonnés.
+- Recherche bornée de racines rationnelles (numérateur et dénominateur ≤ 100).
+- Division synthétique répétée et conservation des multiplicités.
+- Factorisation du reste quadratique réel par discriminant.
+- Vérification numérique de la reconstruction par multiplication des facteurs et du reste.
+- Statuts distincts pour factorisation complète, partielle, absence de facteur trouvé et entrée hors périmètre.
+- Intégration au pipeline, au contexte JSON et au chargement de l'application.
+- Tests ajoutés : 25 tests moteur et 6 tests pipeline.
+- Limites : une variable, degré ≤ 8, recherche rationnelle bornée, pas de facteurs complexes ni de facteurs irrationnels de degré supérieur à deux.
+- Aucun APK compilé.
+- Validation CI : en attente.
