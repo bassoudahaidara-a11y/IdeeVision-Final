@@ -54,7 +54,8 @@ function commonFactor(a,b,vars){
   const factors=powers.map((power,i)=>power?{variable:vars[i],power,equation:vars[i]+"=0"}:null).filter(Boolean);
   return {kind:"common_monomial",expression:factors.map(x=>x.variable+(x.power>1?"^"+x.power:"")).join("*"),powers:Object.fromEntries(vars.map((v,i)=>[v,powers[i]])),components:factors.map(x=>({equation:x.equation,variable:x.variable,reason:"le facteur commun s'annule"})),positiveDimensional:true,additionalIntersections:"not_analyzed"};
  }
- const affine=commonAffineFactor(a,b,vars);if(affine)return affine;\n const keys=[...new Set([...a.keys(),...b.keys()])],first=keys.find(k=>Math.abs(a.get(k)||0)>EPS);
+ const affine=commonAffineFactor(a,b,vars);if(affine)return affine;
+ const keys=[...new Set([...a.keys(),...b.keys()])],first=keys.find(k=>Math.abs(a.get(k)||0)>EPS);
  if(first){
   const ratio=(b.get(first)||0)/(a.get(first)||1),proportional=keys.every(k=>Math.abs((b.get(k)||0)-ratio*(a.get(k)||0))<=EPS*Math.max(1,Math.abs(b.get(k)||0),Math.abs(ratio*(a.get(k)||0))));
   const degree=Math.max(...keys.map(k=>k.split(",").map(Number).reduce((x,y)=>x+y,0)));
