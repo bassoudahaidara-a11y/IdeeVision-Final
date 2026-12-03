@@ -30,7 +30,7 @@ function rationalCandidates(){
  return out.sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b);
 }
 const CANDIDATES=rationalCandidates();
-function rootTolerance(p,x){let scale=0,pow=1;for(const c of p){scale+=Math.abs(c)*pow;pow*=Math.max(1,Math.abs(x));}return EPS*100*Math.max(1,scale);}
+function rootTolerance(p,x){let scale=0,pow=1;for(const c of p){scale+=Math.abs(c)*pow;pow*=Math.max(1,Math.abs(x));}return EPS*2*Math.max(1,scale);}
 function divideRoot(p,r){const d=synthetic(p,r);return Math.abs(d.remainder)<=rootTolerance(p,r)?d.quotient:null;}
 function quadraticRoots(p){
  const [c,b,a]=p,disc=b*b-4*a*c,tol=EPS*100*Math.max(1,b*b,Math.abs(4*a*c));if(disc< -tol)return null;
