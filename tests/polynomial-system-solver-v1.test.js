@@ -81,13 +81,13 @@ test("70 solutions certifiées ont toutes des valeurs finies",()=>assert.ok(solv
 
 
 // Groupe 1.33 — propagation prudente des facteurs communs
-test("71 résolveur signale un facteur commun",()=>assert.equal(solve("x^2+x*y=0\\nx*y+x=0").status,"common_factor_detected"));
-test("72 résolveur transmet le facteur commun",()=>assert.equal(solve("x^2+x*y=0\\nx*y+x=0").commonFactor.expression,"x"));
-test("73 résolveur ne fabrique pas de solutions ponctuelles",()=>assert.equal(solve("x^2+x*y=0\\nx*y+x=0").solutions.length,0));
-test("74 résolveur conserve le statut de dimension positive",()=>assert.equal(solve("x^2+x*y=0\\nx*y+x=0").policy.positiveDimensionalSetDetected,true));
-test("75 équations proportionnelles signalées comme dépendantes",()=>assert.equal(solve("x^2+y^2=9\\n2*x^2+2*y^2=18").status,"dependent_polynomial_equations"));
-test("76 rapport entre équations transmis",()=>assert.equal(solve("x^2+y^2=9\\n2*x^2+2*y^2=18").commonFactor.ratio,2));
-test("77 politique de calcul reste non résolue",()=>assert.equal(solve("x^2+y^2=9\\n2*x^2+2*y^2=18").policy.solutionsComputed,false));
+test("71 résolveur signale un facteur commun",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").status,"common_factor_detected"));
+test("72 résolveur transmet le facteur commun",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").commonFactor.expression,"x"));
+test("73 résolveur ne fabrique pas de solutions ponctuelles",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").solutions.length,0));
+test("74 résolveur conserve le statut de dimension positive",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").policy.positiveDimensionalSetDetected,true));
+test("75 équations proportionnelles signalées comme dépendantes",()=>assert.equal(solve("x^2+y^2=9\n2*x^2+2*y^2=18").status,"dependent_polynomial_equations"));
+test("76 rapport entre équations transmis",()=>assert.equal(solve("x^2+y^2=9\n2*x^2+2*y^2=18").commonFactor.ratio,2));
+test("77 politique de calcul reste non résolue",()=>assert.equal(solve("x^2+y^2=9\n2*x^2+2*y^2=18").policy.solutionsComputed,false));
 test("78 diagnostic limite les facteurs communs",()=>assert.ok(S.diagnostics().limitations.some(x=>x.includes("composantes communes"))));
-test("79 système sans facteur conserve son statut résolu",()=>assert.equal(solve("x^2+y^2=25\\nx^2-y^2=9").status,"solved"));
-test("80 résultat commun sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+x*y=0\\nx*y+x=0"))));
+test("79 système sans facteur conserve son statut résolu",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").status,"solved"));
+test("80 résultat commun sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+x*y=0\nx*y+x=0"))));
