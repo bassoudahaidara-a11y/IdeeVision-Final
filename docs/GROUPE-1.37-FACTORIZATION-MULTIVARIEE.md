@@ -26,5 +26,5 @@ Le moteur accepte exactement deux variables et un degré total maximal de six. L
 ## Tests
 - 60 tests moteur.
 - 8 tests d'intégration pipeline.
-- Validation CI en attente.
+- Validation CI réussie : [workflow 47180219887](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47180219887) — 2 211 tests réussis, 0 échec.
 - Aucun APK compilé.
