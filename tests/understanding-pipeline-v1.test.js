@@ -243,9 +243,9 @@ test("181 pipeline précise le caractère approché",()=>assert.equal(JSON.parse
 
 
 // Groupe 1.33 — intégration pipeline des composantes communes
-test("182 pipeline détecte le facteur commun x",()=>assert.equal(P.analyze("x^2+x*y=0\\nx*y+x=0").representation.polynomialResultant.status,"common_factor_detected"));
-test("183 pipeline expose l'expression du facteur",()=>assert.equal(P.analyze("x^2+x*y=0\\nx*y+x=0").representation.polynomialResultant.commonFactor.expression,"x"));
-test("184 pipeline expose la composante x nulle",()=>assert.equal(P.analyze("x^2+x*y=0\\nx*y+x=0").representation.polynomialResultant.commonFactor.components[0].equation,"x=0"));
-test("185 étape pipeline signale la dimension positive",()=>assert.equal(P.analyze("x^2+x*y=0\\nx*y+x=0").stages.polynomialResultant.positiveDimensionalSetDetected,true));
-test("186 pipeline distingue les équations dépendantes",()=>assert.equal(P.analyze("x^2+y^2=9\\n2*x^2+2*y^2=18").representation.polynomialResultant.status,"dependent_polynomial_equations"));
-test("187 contexte JSON conserve le facteur commun",()=>assert.equal(JSON.parse(P.analyze("x^2+x*y=0\\nx*y+x=0").promptContext).polynomialResultant.commonFactor.expression,"x"));
+test("182 pipeline détecte le facteur commun x",()=>assert.equal(P.analyze("x^2+x*y=0\nx*y+x=0").representation.polynomialResultant.status,"common_factor_detected"));
+test("183 pipeline expose l'expression du facteur",()=>assert.equal(P.analyze("x^2+x*y=0\nx*y+x=0").representation.polynomialResultant.commonFactor.expression,"x"));
+test("184 pipeline expose la composante x nulle",()=>assert.equal(P.analyze("x^2+x*y=0\nx*y+x=0").representation.polynomialResultant.commonFactor.components[0].equation,"x=0"));
+test("185 étape pipeline signale la dimension positive",()=>assert.equal(P.analyze("x^2+x*y=0\nx*y+x=0").stages.polynomialResultant.positiveDimensionalSetDetected,true));
+test("186 pipeline distingue les équations dépendantes",()=>assert.equal(P.analyze("x^2+y^2=9\n2*x^2+2*y^2=18").representation.polynomialResultant.status,"dependent_polynomial_equations"));
+test("187 contexte JSON conserve le facteur commun",()=>assert.equal(JSON.parse(P.analyze("x^2+x*y=0\nx*y+x=0").promptContext).polynomialResultant.commonFactor.expression,"x"));
