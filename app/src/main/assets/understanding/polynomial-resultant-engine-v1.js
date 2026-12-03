@@ -14,6 +14,39 @@ function pScale(a,k){return trim(a.map(x=>clean(x*k)));}
 function coefficients(terms,xIndex){const out=[[],[],[]];for(const [key,value] of terms){const e=key.split(",").map(Number),xp=e[xIndex],yp=e[1-xIndex];out[xp][yp]=clean((out[xp][yp]||0)+value);}return out.map(a=>trim(Array.from({length:Math.max(1,a.length)},(_,i)=>a[i]||0)));}
 function determinant(matrix){const n=matrix.length,used=Array(n).fill(false);let total=[0];function walk(row,prod,sign){if(row===n){total=pAdd(total,pScale(prod,sign));return;}for(let col=0;col<n;col++){if(used[col])continue;let inversions=0;for(let j=col+1;j<n;j++)if(used[j])inversions++;used[col]=true;walk(row+1,pMul(prod,matrix[row][col]),inversions%2?-sign:sign);used[col]=false;}}walk(0,[1],1);return trim(total);}
 function resultant(a,b){const da=a.length-1,db=b.length-1;if(da<1||db<1)return {error:"each_equation_must_depend_on_eliminated_variable"};const z=[0],m=[];for(let i=0;i<db;i++)m.push([...Array(i).fill(z),...a.slice().reverse(),...Array(db-1-i).fill(z)]);for(let i=0;i<da;i++)m.push([...Array(i).fill(z),...b.slice().reverse(),...Array(da-1-i).fill(z)]);return determinant(m);}
+
+function linearFactors(terms,vars,xi){
+ const yi=1-xi,at=(x,y)=>terms.get((xi===0?x+","+y:y+","+x))||0;
+ const A=at(2,0),B=at(1,1),C=at(0,2),D=at(1,0),E=at(0,1),F=at(0,0);
+ if(Math.abs(A)<EPS)return [];
+ const d2=B*B-4*A*C,d1=2*B*D-4*A*E,d0=D*D-4*A*F;
+ if(d2< -EPS||d0< -EPS)return [];
+ const u=Math.sqrt(Math.max(0,d2)),v=Math.sqrt(Math.max(0,d0)),out=[];
+ for(const sign of [1,-1]){
+  const vv=sign*v;if(Math.abs(2*u*vv-d1)>1e-7*Math.max(1,Math.abs(d1),Math.abs(2*u*vv)))continue;
+  for(const s of [1,-1]){
+   const line=xi===0?[2*A,B+s*u,D+s*vv]:[B+s*u,2*A,D+s*vv];
+   const first=line.find(x=>Math.abs(x)>EPS);if(!first)continue;
+   const normalized=line.map(x=>clean(x/first));
+   if(!out.some(q=>q.every((x,i)=>Math.abs(x-normalized[i])<1e-7)))out.push(normalized);
+  }
+ }
+ return out;
+}
+function commonAffineFactor(a,b,vars){
+ for(const xi of [0,1]){
+  const left=linearFactors(a,vars,xi),right=linearFactors(b,vars,xi);
+  for(const l of left)for(const r of right)if(l.every((x,i)=>Math.abs(x-r[i])<=1e-7*Math.max(1,Math.abs(x),Math.abs(r[i])))){
+   const [ax,by,c]=l,parts=[];
+   if(Math.abs(ax)>EPS)parts.push((ax===1?"":ax===-1?"-":ax)+"*"+vars[0]);
+   if(Math.abs(by)>EPS)parts.push((by>0&&parts.length?"+":"")+(by===1?"":by===-1?"-":by)+"*"+vars[1]);
+   if(Math.abs(c)>EPS)parts.push((c>0&&parts.length?"+":"")+String(c));
+   const expression=parts.join("").replaceAll("*","");
+   return {kind:"common_affine_linear",coefficients:{[vars[0]]:ax,[vars[1]]:by,constant:c},expression,equation:expression+"=0",components:[{equation:expression+"=0",reason:"facteur affine commun"}],positiveDimensional:true,additionalIntersections:"not_analyzed",factorizationMethod:"quadratic_discriminant_square"};
+  }
+ }
+ return null;
+}
 function commonFactor(a,b,vars){
  const minP=terms=>{const out=[Infinity,Infinity];for(const key of terms.keys()){const e=key.split(",").map(Number);out[0]=Math.min(out[0],e[0]);out[1]=Math.min(out[1],e[1]);}return out.map(x=>Number.isFinite(x)?x:0);};
  const pa=minP(a),pb=minP(b),powers=pa.map((x,i)=>Math.min(x,pb[i]));
@@ -21,7 +54,7 @@ function commonFactor(a,b,vars){
   const factors=powers.map((power,i)=>power?{variable:vars[i],power,equation:vars[i]+"=0"}:null).filter(Boolean);
   return {kind:"common_monomial",expression:factors.map(x=>x.variable+(x.power>1?"^"+x.power:"")).join("*"),powers:Object.fromEntries(vars.map((v,i)=>[v,powers[i]])),components:factors.map(x=>({equation:x.equation,variable:x.variable,reason:"le facteur commun s'annule"})),positiveDimensional:true,additionalIntersections:"not_analyzed"};
  }
- const keys=[...new Set([...a.keys(),...b.keys()])],first=keys.find(k=>Math.abs(a.get(k)||0)>EPS);
+ const affine=commonAffineFactor(a,b,vars);if(affine)return affine;\n const keys=[...new Set([...a.keys(),...b.keys()])],first=keys.find(k=>Math.abs(a.get(k)||0)>EPS);
  if(first){
   const ratio=(b.get(first)||0)/(a.get(first)||1),proportional=keys.every(k=>Math.abs((b.get(k)||0)-ratio*(a.get(k)||0))<=EPS*Math.max(1,Math.abs(b.get(k)||0),Math.abs(ratio*(a.get(k)||0))));
   const degree=Math.max(...keys.map(k=>k.split(",").map(Number).reduce((x,y)=>x+y,0)));
@@ -30,6 +63,6 @@ function commonFactor(a,b,vars){
  return null;
 }
 function analyze(input,M){const source=String(input==null?"":input),lines=source.split(/\n|;/).map(s=>s.trim()).filter(s=>/[=＝]/.test(s)),base={engine:"IdeeVisionPolynomialResultant",version:VERSION,offline:true,source,ready:true,equations:[],variables:[],eliminationVariable:null,resultant:null,issues:[],policy:{externalAIUsed:false,evalUsed:false,sourcePreserved:true,solutionsComputed:false}};if(!M)return {...base,ready:false,status:"dependency_missing",issues:[{code:"math_expression_model_missing"}]};if(lines.length!==2)return {...base,status:"two_equations_required",issues:[{code:"exactly_two_equations_required"}]};const parsed=lines.map(s=>M.parse(s)),vars=[...new Set(parsed.flatMap(p=>p.variables.map(v=>v.name)))].sort();if(parsed.some(p=>p.unitCandidates.length))return {...base,status:"ambiguous_symbol",variables:vars,issues:[{code:"ambiguous_unit_symbol"}]};if(vars.length!==2)return {...base,status:"two_variables_required",variables:vars,issues:[{code:"exactly_two_variables_required"}]};const rows=lines.map(s=>equation(s,M,vars));if(rows.some(r=>r.error))return {...base,status:"unsupported_expression",variables:vars,equations:rows.map((r,i)=>({source:lines[i],error:r.error||null})),issues:rows.filter(r=>r.error).map(r=>({code:r.error}))};const degree=Math.max(...rows.flatMap(r=>[...r.terms.keys()].map(k=>k.split(",").map(Number).reduce((a,b)=>a+b,0))));if(degree>2)return {...base,status:"degree_limit_exceeded",variables:vars,issues:[{code:"total_degree_two_maximum"}]};const shared=commonFactor(rows[0].terms,rows[1].terms,vars);if(shared)return {...base,status:shared.kind==="proportional_polynomials"?"dependent_polynomial_equations":"common_factor_detected",variables:vars,equations:rows.map(r=>({source:r.source})),commonFactor:shared,policy:{...base.policy,positiveDimensionalSetDetected:true,solutionsComputed:false},issues:[{code:"common_polynomial_factor_creates_positive_dimensional_solution_set"}]};const attempts=[0,1].map(ix=>({index:ix,coeffs:rows.map(r=>coefficients(r.terms,ix))}));let selected=null;for(const a of attempts){if(a.coeffs.every(c=>c.length<=3)&&a.coeffs.every(c=>c.length>1)){const r=resultant(a.coeffs[0],a.coeffs[1]);if(!r.error&&r.some((v,i)=>i>0&&Math.abs(v)>EPS)){selected={...a,resultant:r};break;}}}if(!selected)return {...base,status:"resultant_degenerate_or_constant",variables:vars,equations:rows.map(r=>({source:r.source})),issues:[{code:"no_nonconstant_resultant_for_supported_elimination"}]};return {...base,status:"resultant_computed_not_solved",variables:vars,equations:rows.map(r=>({source:r.source,degree:Math.max(...[...r.terms.keys()].map(k=>k.split(",").map(Number).reduce((a,b)=>a+b,0)))})),eliminationVariable:vars[selected.index],remainingVariable:vars[1-selected.index],resultant:{variable:vars[1-selected.index],coefficientsAscending:selected.resultant,degree:selected.resultant.length-1,notation:selected.resultant.map((c,i)=>c?String(c)+(i?"*"+vars[1-selected.index]+"^"+i:""):"").filter(Boolean).join(" + ")},equationTerms:rows.map(r=>[...r.terms].map(([key,coefficient])=>{const e=key.split(",").map(Number);return {powers:e,coefficient};})),policy:{...base.policy,solutionsComputed:false},issues:[{code:"real_root_isolation_and_back_substitution_are_next_steps"}]};}
-function diagnostics(){return {name:"Élimination algébrique par résultant",version:VERSION,offline:true,capabilities:["lecture de deux équations polynomiales","deux variables exactement","degré total maximal deux","coefficients numériques réels","parenthèses et priorités héritées du parseur","addition et soustraction polynomiales","multiplication polynomiale contrôlée","puissances entières zéro à deux","fractions à dénominateur numérique non nul","détection des symboles d'unités ambigus","décomposition en coefficients selon une variable","construction de la matrice de Sylvester","calcul déterministe du déterminant par permutations","calcul du résultant polynomial","comparaison des deux axes d'élimination","détection des facteurs monomiaux communs","détection des polynômes proportionnels","identification des composantes de dimension positive","conservation des équations sources","sortie de coefficients ordonnés","aucune IA externe","aucun eval"],limitations:["le résultant est calculé mais ses racines ne sont pas encore isolées","aucune reconstruction ni vérification de solutions à ce stade","deux équations, deux variables","degré total maximal deux","coefficients numériques seulement","cas dégénérés ou résultant constant signalés","les facteurs communs généraux non monomiaux ne sont pas encore factorisés","les intersections isolées en plus d’une composante commune ne sont pas calculées"]};}
+function diagnostics(){return {name:"Élimination algébrique par résultant",version:VERSION,offline:true,capabilities:["lecture de deux équations polynomiales","deux variables exactement","degré total maximal deux","coefficients numériques réels","parenthèses et priorités héritées du parseur","addition et soustraction polynomiales","multiplication polynomiale contrôlée","puissances entières zéro à deux","fractions à dénominateur numérique non nul","détection des symboles d'unités ambigus","décomposition en coefficients selon une variable","construction de la matrice de Sylvester","calcul déterministe du déterminant par permutations","calcul du résultant polynomial","comparaison des deux axes d'élimination","détection des facteurs monomiaux communs","détection des polynômes proportionnels","factorisation réelle de quadratiques en facteurs affines","détection de facteurs affines communs non monomiaux par discriminant carré","identification des composantes de dimension positive","conservation des équations sources","sortie de coefficients ordonnés","aucune IA externe","aucun eval"],limitations:["le résultant est calculé mais ses racines ne sont pas encore isolées","aucune reconstruction ni vérification de solutions à ce stade","deux équations, deux variables","degré total maximal deux","coefficients numériques seulement","cas dégénérés ou résultant constant signalés","la factorisation affine est limitée aux polynômes quadratiques réels dont le discriminant est un carré affine exact à tolérance numérique","les intersections isolées en plus d’une composante commune ne sont pas calculées"]};}
 const api=Object.freeze({version:VERSION,analyze,diagnostics});root.IdeeVisionPolynomialResultant=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
