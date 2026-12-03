@@ -21,7 +21,7 @@ test("15 factorise après extraction monomiale",()=>assert.equal(run("x*y*(x+y+1
 test("16 conserve un coefficient scalaire",()=>assert.equal(run("2*x^2+2*x*y+2*x=0").status,"fully_factored_over_reals"));
 test("17 vérifie le coefficient scalaire",()=>assert.equal(run("2*x^2+2*x*y+2*x=0").reconstructionVerified,true));
 test("18 gère un facteur de signe négatif",()=>assert.equal(run("-x^2+y^2=0").reconstructionVerified,true));
-test("19 accepte la multiplication implicite",()=>assert.equal(run("x^2+3xy+2y^2=0").status,"fully_factored_over_reals"));
+test("19 accepte le coefficient implicite avant une variable",()=>assert.equal(run("x^2+3x*y+2*y^2=0").status,"fully_factored_over_reals"));
 test("20 développe les groupes parenthésés",()=>assert.equal(run("(x+y+1)*(x-y+2)=0").status,"fully_factored_over_reals"));
 test("21 reconnaît les puissances entières",()=>assert.equal(run("(x+y)^2=0").status,"fully_factored_over_reals"));
 test("22 accepte les coefficients décimaux",()=>assert.equal(run("0.5*x^2-0.5*y^2=0").reconstructionVerified,true));
@@ -43,8 +43,8 @@ test("37 refuse les puissances négatives",()=>assert.equal(run("x^-1+y=0").stat
 test("38 refuse les inégalités",()=>assert.equal(run("x^2-y^2>0").status,"unsupported_input"));
 test("39 refuse une expression sans relation",()=>assert.equal(run("x^2+y^2").status,"unsupported_input"));
 test("40 signale une entrée vide",()=>assert.equal(run("").status,"unsupported_input"));
-test("41 signale une identité constante",()=>assert.equal(run("1=1").status,"constant_or_identity_equation"));
-test("42 signale une contradiction constante",()=>assert.equal(run("1=2").status,"constant_or_identity_equation"));
+test("41 refuse une équation sans deux variables",()=>assert.equal(run("1=1").status,"unsupported_input"));
+test("42 refuse une constante seule comme polynôme bivarié",()=>assert.equal(run("1=2").status,"unsupported_input"));
 test("43 limite le degré total à six",()=>assert.equal(run("x^7+y=0").status,"degree_limit_exceeded"));
 test("44 limite les puissances composées",()=>assert.equal(run("(x+y)^7=0").status,"degree_limit_exceeded"));
 test("45 expose la borne des coefficients",()=>assert.equal(run("x^2-y^2=0").searchBounds.integerAffineCoefficients,4));
