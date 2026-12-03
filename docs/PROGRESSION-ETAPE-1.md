@@ -360,4 +360,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ciblés ajoutés : 20 ; tests d'intégration pipeline ajoutés : 6.
 - Limite : une certification numérique avec tolérance ne constitue pas une preuve algébrique exacte ; les résultats restent des approximations réelles.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47157915193](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47157915193) — 2 008 tests réussis, 0 échec.
