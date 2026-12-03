@@ -91,3 +91,16 @@ test("77 politique de calcul reste non résolue",()=>assert.equal(solve("x^2+y^2
 test("78 diagnostic limite les facteurs communs",()=>assert.ok(S.diagnostics().limitations.some(x=>x.includes("composantes communes"))));
 test("79 système sans facteur conserve son statut résolu",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").status,"solved"));
 test("80 résultat commun sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+x*y=0\nx*y+x=0"))));
+
+
+// Groupe 1.34 — transmission des facteurs affines
+test("81 résolveur détecte un facteur affine commun",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").status,"common_factor_detected"));
+test("82 résolveur transmet le type de facteur affine",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").commonFactor.kind,"common_affine_linear"));
+test("83 résolveur transmet l'équation de la droite",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").commonFactor.equation,"x+y+1=0"));
+test("84 résolveur n'invente pas de points isolés",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").solutions.length,0));
+test("85 résolveur signale la dimension positive",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").policy.positiveDimensionalSetDetected,true));
+test("86 résultat affine sérialisable",()=>assert.doesNotThrow(()=>JSON.stringify(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0"))));
+test("87 système standard conserve ses quatre solutions",()=>assert.equal(solve("x^2+y^2=25\nx^2-y^2=9").solutions.length,4));
+test("88 facteur monomial reste reconnu",()=>assert.equal(solve("x^2+x*y=0\nx*y+x=0").commonFactor.kind,"common_monomial"));
+test("89 diagnostic affine ajouté",()=>assert.ok(S.diagnostics().limitations.some(x=>x.includes("composantes communes"))));
+test("90 politique sans solutions calculées",()=>assert.equal(solve("x^2+3*x*y+2*y^2+4*x+5*y+3=0;2*x^2+x*y-y^2+6*x+3*y+4=0").policy.solutionsComputed,false));
