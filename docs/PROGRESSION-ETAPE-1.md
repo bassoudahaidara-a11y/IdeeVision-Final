@@ -385,3 +385,16 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Limites : degrés totaux au plus deux ; facteurs affines réels seulement lorsque le discriminant est un carré affine à la tolérance déclarée ; intersections isolées supplémentaires non calculées.
 - Aucun APK compilé.
 - Validation CI réussie : [workflow 47160208524](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47160208524) — 2 075 tests réussis, 0 échec.
+
+
+## Groupe 1.35 — décomposition des polynômes quadratiques
+- Chaque équation quadratique bivariée est factorisée indépendamment lorsque deux facteurs affines réels sont candidats.
+- Le cofacteur est reconstruit à partir des coefficients du polynôme.
+- Les six coefficients sont comparés avant d'accepter la factorisation.
+- Les facteurs sont restitués avec coefficients et expressions lisibles.
+- Les cas sans facteur affine réel vérifié restent explicitement non factorisés, sans prétendre prouver l'irréductibilité.
+- Les factorisations sont transmises au résolveur et au pipeline.
+- Tests ajoutés : 20 tests moteur, 8 tests résolveur et 8 tests pipeline.
+- Limites : polynômes bivariés de degré total deux ; deux facteurs affines réels uniquement ; vérification numérique tolérancée.
+- Aucun APK compilé.
+- Validation CI : en attente.
