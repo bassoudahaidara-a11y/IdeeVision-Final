@@ -372,4 +372,4 @@ Les rôles grammaticaux sujet/complément sont encore des hypothèses heuristiqu
 - Tests ajoutés : 20 tests moteur de résultant, 10 tests résolveur et 6 tests d'intégration pipeline.
 - Limites : cette version ne factorise pas encore tous les facteurs affines non monomiaux ; les intersections isolées supplémentaires à une composante commune restent non calculées.
 - Aucun APK compilé.
-- Validation CI : en attente.
+- Validation CI réussie : [workflow 47159230153](https://github.com/bassoudahaidara-a11y/IdeeVision-Final/actions/runs/47159230153) — 2 044 tests réussis, 0 échec.
